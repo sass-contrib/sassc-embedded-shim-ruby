@@ -107,6 +107,20 @@ If your application has a transitive dependency on `sassc` that cannot be remove
 
 #### Workaround One
 
+For `bundler >= 4.1`, declare an [override](https://guides.rubygems.org/gemfile/#OVERRIDE) directive in your application's Gemfile for each gem that depends on `sassc`. For example:
+
+``` ruby
+override 'sassc', with: 'sassc-embedded', in: 'sassc-rails'
+```
+
+And then execute:
+
+``` sh
+bundle intall
+```
+
+#### Workaround Two
+
 Add this line to your application's Gemfile:
 
 ``` ruby
@@ -116,12 +130,12 @@ gem 'sassc', github: 'sass/sassc-ruby', ref: 'refs/pull/233/head'
 And then execute:
 
 ``` sh
-bundle
+bundle intall
 ```
 
 The fork of `sassc` at https://github.com/sass/sassc-ruby/pull/233 will load the shim whenever `require 'sassc'` is invoked, meaning no other code changes needed in your application.
 
-#### Workaround Two
+#### Workaround Three
 
 Add this line to your application's code:
 
