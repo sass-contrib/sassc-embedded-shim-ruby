@@ -509,6 +509,38 @@ module SassC
         def hwba?
           space == 'hwb'
         end
+
+        def red
+          to_space('rgb').channel('red')&.round
+        end
+
+        def green
+          to_space('rgb').channel('green')&.round
+        end
+
+        def blue
+          to_space('rgb').channel('blue')&.round
+        end
+
+        def hue
+          to_space('hsl').channel('hue')
+        end
+
+        def saturation
+          to_space('hsl').channel('saturation')
+        end
+
+        def lightness
+          to_space('hsl').channel('lightness')
+        end
+
+        def whiteness
+          to_space('hwb').channel('whiteness')
+        end
+
+        def blackness
+          to_space('hwb').channel('blackness')
+        end
       end
 
       module Function
