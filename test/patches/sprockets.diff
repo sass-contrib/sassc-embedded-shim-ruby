@@ -21,17 +21,20 @@ index f326ce05..38018c5b 100644
         font-url('octicons.woff2') format('woff2'),
         font-url('octicons.woff') format('woff'),
 diff --git a/test/fixtures/sass/variables.sass b/test/fixtures/sass/variables.sass
-index 7182195d..2b65656a 100644
+index 7182195d..078ba08e 100644
 --- a/test/fixtures/sass/variables.sass
 +++ b/test/fixtures/sass/variables.sass
-@@ -1,3 +1,5 @@
+@@ -1,11 +1,14 @@
++@use "sass:color"
 +@use "sass:math"
 +
  $blue: #3bbfce
  $margin: 16px
  
-@@ -6,6 +8,6 @@ $margin: 16px
-   color: darken($blue, 9%)
+ .content-navigation
+   border-color: $blue
+-  color: darken($blue, 9%)
++  color: color.adjust($blue, $lightness: -9%, $space: hsl)
  
  .border
 -  padding: $margin / 2

@@ -69,7 +69,8 @@ jobs:
         submodule:
           - vendor/github.com/rails/sprockets
           - vendor/github.com/sass/sassc-rails
-          - vendor/github.com/twbs/bootstrap-rubygem
+          # TODO: re-enable after bootstrap 6 is released
+          # - vendor/github.com/twbs/bootstrap-rubygem
         exclude:
           - os: windows-latest
             ruby-version: jruby
