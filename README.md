@@ -103,9 +103,9 @@ If you see `sassc` has higher priority than `sassc-embedded`, try remove `sassc`
 bundle remove sassc
 ```
 
-If your application has a transitive dependency on `sassc` that cannot be removed, you can use one of the following workarounds.
+If your application has a transitive dependency on `sassc` that cannot be removed, you can use any one of the following workarounds.
 
-#### Workaround One
+#### Workaround #1
 
 For `bundler >= 4.1`, declare an [override](https://guides.rubygems.org/gemfile/#OVERRIDE) directive in your application's Gemfile for each gem that depends on `sassc`. For example:
 
@@ -119,7 +119,7 @@ And then execute:
 bundle intall
 ```
 
-#### Workaround Two
+#### Workaround #2
 
 Add this line to your application's Gemfile:
 
@@ -135,7 +135,7 @@ bundle intall
 
 The fork of `sassc` at https://github.com/sass/sassc-ruby/pull/233 will load the shim whenever `require 'sassc'` is invoked, meaning no other code changes needed in your application.
 
-#### Workaround Three
+#### Workaround #3
 
 Add this line to your application's code:
 
